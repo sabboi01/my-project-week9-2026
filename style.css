@@ -1,0 +1,410 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: white;
+  color: #002430;
+}
+
+.mobile-wrapper {
+  width: 100%;
+}
+
+/* Desktop: “mobil i midten” */
+@media (min-width:768px) {
+  body {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .mobile-wrapper {
+    width: 430px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+  }
+}
+
+/* = HERO = */
+.hero {
+  background: #002430;
+  padding-bottom: 22px;
+}
+
+.statusbar {
+  height: 80px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  padding-top: 10px;
+}
+
+.status-icons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.status-ico {
+  width: 22px;
+  height: 22px;
+  color: white;
+}
+
+
+.hero-card {
+  margin: 0 16px;
+  background: #97daba;
+  border-radius: 20px;
+  padding: 22px 22px;
+  color: white;
+}
+
+.hero-card h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.hero-card p {
+  margin: 10px 0;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.hero-row {
+  margin: 18px 16px 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.hero {
+  background: #002430;
+  padding-top: 10px;
+  padding-bottom: 22px;
+}
+
+.statusbar {
+  height: 70px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+}
+
+/* Mobil: under hinanden */
+@media (max-width: 380px) {
+  .hero-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-circle {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+  }
+
+  .hero-menu {
+    width: 100%;
+  }
+}
+
+.hero-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #b9a3ce;
+}
+
+.hero-menu {
+  flex: 1;
+  min-width: 0;
+  background: #e3a39f;
+  border-radius: 20px;
+  padding: 14px;
+  color: white;
+}
+
+.menu-divider {
+  height: 2px;
+  background: #00243040;
+  margin: 6px 0 12px;
+}
+
+.menu-title {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 8px 0;
+
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: white;
+  text-decoration: underline;
+  margin: 14px 0;
+}
+
+.menu-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+}
+
+.search-pill {
+  margin: 18px 16px 0;
+  background: #ded4d2;
+  border-radius: 999px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ea5347;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.search-ico {
+  width: 24px;
+  height: 24px;
+  color: #ea5347;
+}
+
+/* = Main = */
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  background: white;
+}
+
+.divider {
+  height: 1px;
+  background: #00243040;
+  margin: 16px 16px;
+}
+
+.section-title {
+  margin: 10px 16px 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.action-card {
+  margin: 0 16px 6px;
+  border: 1px solid #00243040;
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.circle {
+  width: 54px;
+  height: 54px;
+  background: #ded4d240;
+  border-radius: 50%;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #00243040;
+}
+
+.chev {
+  margin-left: auto;
+  color: #002430;
+}
+
+.contact-section {
+  margin: 24px 16px;
+  padding: 24px 18px;
+  background: #ded4d240;
+  border-radius: 20px;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.contact-small {
+  margin: 0;
+  font-weight: 600;
+  color: #002430;
+}
+
+.contact-title {
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #002430;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 160px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #00243040;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+.contact-form textarea {
+  height: 140px;
+  resize: none;
+}
+
+.contact-btn {
+  margin-top: 8px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #002430;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.contact-btn:hover {
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.dropdown {
+  margin: 8px 16px 0;
+  border: 1px solid #00243040;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  display: none;
+}
+
+.dropdown.open {
+  display: block;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  border: none;
+  background: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dropdown-item+.dropdown-item {
+  border-top: 1px solid #00243040;
+}
+
+.dropdown-item:hover {
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.people-list {
+  margin: 6px 16px 0;
+  border-top: 1px solid #00243040;
+}
+
+.person {
+  padding: 16px 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-bottom: 1px solid #00243040;
+}
+
+.mini-circle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2px solid #00243040;
+  background: white;
+  flex-shrink: 0;
+}
+
+.p-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.p-desc {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #00243040;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  height: 70px;
+  background: #002430;
+  display: flex;
+  align-items: center;
+}
+
+.nav-wrap {
+  max-width: 430px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  color: white;
+  font-size: 12px;
+}
+
+.nav-item {
+  width: 25%;
+  text-align: center;
+}
+
+.nav-item.active {
+  font-weight: 700;
+}
+
+.nav-icon {
+  display: block;
+  margin: 0 auto 6px;
+}

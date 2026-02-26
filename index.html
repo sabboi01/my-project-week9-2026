@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redesign</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="mobile-wrapper">
+       
+            <section class="hero">
+
+            <div class="statusbar">
+                <span class="time">7:45</span>
+
+                <div class="status-icons">
+                    <i data-lucide="signal" class="status-ico"></i>
+                    <i data-lucide="wifi" class="status-ico"></i>
+                    <i data-lucide="battery-full" class="status-ico"></i>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <h1>Multimedieproduktion 2</h1>
+                <p>Startdato 29. december 2025</p>
+                <p>Slut dato 11. juni 2026</p>
+            </div>
+
+            <div class="hero-row">
+                <div class="hero-circle"></div>
+
+                <div class="hero-menu">
+                    <div class="menu-divider"></div>
+
+                    <div class="menu-title">Undervisningsplan</div>
+                    <div class="menu-title">Om dette fag</div>
+
+                    <div class="menu-divider"></div>
+
+                    <a href="#" class="menu-link">
+                        <span class="menu-dot"></span>
+                        Studieordning
+                    </a>
+
+                    <a href="#" class="menu-link">
+                        <span class="menu-dot"></span>
+                        Bekendtgørelse
+                    </a>
+                </div>
+            </div>
+
+            <div class="search-pill">
+                <i data-lucide="search" class="search-ico"></i>
+                <span>Søg efter kursus eller aktiviteter</span>
+            </div>
+
+        </section>
+
+        <main class="app">
+
+            <section class="contact-section">
+                <div class="contact-header">
+                    <p class="contact-small">Send os en besked</p>
+                    <h3 class="contact-title">Vi hører gerne fra dig</h3>
+                </div>
+
+                <form class="contact-form">
+                    <div class="form-row">
+                        <input type="text" placeholder="Fuldt navn *" required>
+                        <input type="email" placeholder="Email *" required>
+                    </div>
+
+                    <select required>
+                        <option value="">Vælg en mulighed</option>
+                        <option>Generel forespørgsel</option>
+                        <option>Support</option>
+                        <option>Andet</option>
+                    </select>
+
+                    <textarea placeholder="Din besked"></textarea>
+
+                    <button type="submit" class="contact-btn">Indsend besked</button>
+                </form>
+            </section>
+
+            <div class="divider"></div>
+
+            <h2 class="section-title">Undervisning i uger</h2>
+            <div class="action-card">
+                <div class="circle"></div>
+                <div class="card-text">
+                    <div class="card-title">Se alle uger</div>
+                    <div class="card-sub">Gå til ugeoversigt</div>
+                </div>
+                <i data-lucide="chevron-down" class="chev"></i>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2 class="section-title">Deltageroversigt</h2>
+
+                  <div class="action-card" id="participantFilterBtn">
+                <div class="circle"></div>
+                <div class="card-text">
+                    <div class="card-title" id="participantFilterLabel">Alle deltagere</div>
+                    <div class="card-sub">Vælg filter A–M / N–Å</div>
+                </div>
+                <i data-lucide="chevron-down" class="chev"></i>
+            </div>
+         
+            <div class="dropdown" id="participantDropdown">
+                <button class="dropdown-item" data-filter="all">Alle</button>
+                <button class="dropdown-item" data-filter="am">Starter med A–M</button>
+                <button class="dropdown-item" data-filter="na">Starter med N–Å</button>
+            </div>
+
+               <div class="people-list">
+
+                <div class="person" data-name="Maja Jensen">
+                    <div class="mini-circle"></div>
+                    <div class="person-text">
+                        <div class="p-name">Maja Jensen</div>
+                        <div class="p-desc">Description</div>
+                    </div>
+                </div>
+
+                <div class="person" data-name="Ali Hassan">
+                    <div class="mini-circle"></div>
+                    <div class="person-text">
+                        <div class="p-name">Ali Hassan</div>
+                        <div class="p-desc">Description</div>
+                    </div>
+                </div>
+
+                <div class="person" data-name="Lene Larsen">
+                    <div class="mini-circle"></div>
+                    <div class="person-text">
+                        <div class="p-name">Lene Larsen</div>
+                        <div class="p-desc">Description</div>
+                    </div>
+                </div>
+
+                <div class="person" data-name="Esther Iversen">
+                    <div class="mini-circle"></div>
+                    <div class="person-text">
+                        <div class="p-name">Esther Iversen</div>
+                        <div class="p-desc">Description</div>
+                    </div>
+                </div>
+
+                <div class="person" data-name="Peter Sørensen">
+                    <div class="mini-circle"></div>
+                    <div class="person-text">
+                        <div class="p-name">Peter Sørensen</div>
+                        <div class="p-desc">Description</div>
+                    </div>
+                </div>
+
+                <div class="person" data-name="Sandra Nielsen">
+                    <div class="mini-circle"></div>
+                    <div class="person-text">
+                        <div class="p-name">Sandra Nielsen</div>
+                        <div class="p-desc">Description</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+             <nav class="bottom-nav">
+            <div class="nav-wrap">
+                <div class="nav-item active">
+                    <i data-lucide="home" class="nav-icon"></i>
+                    Home
+                </div>
+
+                <div class="nav-item">
+                    <i data-lucide="users" class="nav-icon"></i>
+                    Underviser
+                </div>
+
+                <div class="nav-item">
+                    <i data-lucide="message-circle" class="nav-icon"></i>
+                    Meddelelser
+                </div>
+
+                <div class="nav-item">
+                    <i data-lucide="arrow-up" class="nav-icon"></i>
+                    Til TOP
+                </div>
+            </div>
+        </nav>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const btn = document.getElementById("participantFilterBtn");
+        const menu = document.getElementById("participantDropdown");
+        const label = document.getElementById("participantFilterLabel");
+        const people = document.querySelectorAll(".person");
+
+        function groupOf(name) {
+            const first = name.trim().charAt(0).toUpperCase();
+            const am = "ABCDEFGHIJKLM";
+            const na = "NOPQRSTUVWXYZÆØÅ";
+            if (am.includes(first)) return "am";
+            if (na.includes(first)) return "na";
+            return "other";
+        }
+
+        btn.addEventListener("click", function () {
+            menu.classList.toggle("open");
+        });
+
+        menu.addEventListener("click", function (e) {
+            if (!e.target.classList.contains("dropdown-item")) return;
+
+            const filter = e.target.dataset.filter;
+
+            people.forEach(function (person) {
+                const name = person.dataset.name || "";
+                const group = groupOf(name);
+
+                if (filter === "all") person.style.display = "flex";
+                else if (filter === "am") person.style.display = (group === "am") ? "flex" : "none";
+                else if (filter === "na") person.style.display = (group === "na") ? "flex" : "none";
+            });
+
+            if (filter === "all") label.textContent = "Alle deltagere";
+            if (filter === "am") label.textContent = "Starter med A–M";
+            if (filter === "na") label.textContent = "Starter med N–Å";
+
+            menu.classList.remove("open");
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove("open");
+            }
+        });
+    </script>
+</body>
+
+</html>
