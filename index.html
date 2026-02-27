@@ -12,12 +12,13 @@
 
     <link rel="stylesheet" href="style.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 
 <body>
-    <div class="mobile-wrapper">
-       
-            <section class="hero">
+    <div id="app" class="mobile-wrapper">
+
+        <section class="hero">
 
             <div class="statusbar">
                 <span class="time">7:45</span>
@@ -29,10 +30,15 @@
                 </div>
             </div>
 
-            <div class="hero-card">
-                <h1>Multimedieproduktion 2</h1>
-                <p>Startdato 29. december 2025</p>
-                <p>Slut dato 11. juni 2026</p>
+            <div class="hero-card" v-if="course">
+                <h1>{{ course.course_name }}</h1>
+                <p>Antal uger i kurset: {{ course.weeks?.length ?? 0 }}</p>
+            </div>
+
+            <div class="hero-card" v-else>
+                <h1>Loader kursusdata...</h1>
+                <p v-if="error" style="opacity:.9;">{{ error }}</p>
+
             </div>
 
             <div class="hero-row">
@@ -40,17 +46,13 @@
 
                 <div class="hero-menu">
                     <div class="menu-divider"></div>
-
                     <div class="menu-title">Undervisningsplan</div>
                     <div class="menu-title">Om dette fag</div>
-
                     <div class="menu-divider"></div>
-
                     <a href="#" class="menu-link">
                         <span class="menu-dot"></span>
                         Studieordning
                     </a>
-
                     <a href="#" class="menu-link">
                         <span class="menu-dot"></span>
                         Bekendtgørelse
@@ -60,7 +62,8 @@
 
             <div class="search-pill">
                 <i data-lucide="search" class="search-ico"></i>
-                <span>Søg efter kursus eller aktiviteter</span>
+                <input class="search-input" type="text" v-model.trim="searchQuery"
+                    placeholder="Søg efter uge, deltager eller emne" />
             </div>
 
         </section>
@@ -95,6 +98,27 @@
             <div class="divider"></div>
 
             <h2 class="section-title">Undervisning i uger</h2>
+
+            <div v-if="course">
+                <p>Antal uger i kurset: {{ course.weeks?.length ?? 0 }}</p>
+            </div>
+
+            <div v-if="course && course.weeks">
+
+                <div class="action-card" v-for="week in course.weeks.slice(0,2)" :key="week.week_number">
+
+                    <div class="card-text">
+                        <div class="card-title">
+                            Uge {{ week.week_number }}
+                        </div>
+
+                        <div class="card-sub">
+                            {{ week.title }}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
             <div class="action-card">
                 <div class="circle"></div>
                 <div class="card-text">
@@ -108,75 +132,37 @@
 
             <h2 class="section-title">Deltageroversigt</h2>
 
-                  <div class="action-card" id="participantFilterBtn">
+            <div class="action-card participants-card" @click="participantsMenuOpen = !participantsMenuOpen">
                 <div class="circle"></div>
                 <div class="card-text">
-                    <div class="card-title" id="participantFilterLabel">Alle deltagere</div>
+                    <div class="card-title">{{ participantFilterLabel }}</div>
                     <div class="card-sub">Vælg filter A–M / N–Å</div>
                 </div>
-                <i data-lucide="chevron-down" class="chev"></i>
-            </div>
-         
-            <div class="dropdown" id="participantDropdown">
-                <button class="dropdown-item" data-filter="all">Alle</button>
-                <button class="dropdown-item" data-filter="am">Starter med A–M</button>
-                <button class="dropdown-item" data-filter="na">Starter med N–Å</button>
+                <i data-lucide="chevron-down" class="chev" :class="{ 'chev-rotated': participantsMenuOpen }"></i>
             </div>
 
-               <div class="people-list">
 
-                <div class="person" data-name="Maja Jensen">
+            <div class="dropdown" :class="{ open: participantsMenuOpen }">
+                <button class="dropdown-item" @click="setParticipantFilter('all')">Alle</button>
+                <button class="dropdown-item" @click="setParticipantFilter('am')">Starter med A–M</button>
+                <button class="dropdown-item" @click="setParticipantFilter('na')">Starter med N–Å</button>
+            </div>
+
+
+            <div class="people-list">
+                <div class="person" v-for="p in filteredParticipants" :key="p.name">
                     <div class="mini-circle"></div>
                     <div class="person-text">
-                        <div class="p-name">Maja Jensen</div>
-                        <div class="p-desc">Description</div>
-                    </div>
-                </div>
-
-                <div class="person" data-name="Ali Hassan">
-                    <div class="mini-circle"></div>
-                    <div class="person-text">
-                        <div class="p-name">Ali Hassan</div>
-                        <div class="p-desc">Description</div>
-                    </div>
-                </div>
-
-                <div class="person" data-name="Lene Larsen">
-                    <div class="mini-circle"></div>
-                    <div class="person-text">
-                        <div class="p-name">Lene Larsen</div>
-                        <div class="p-desc">Description</div>
-                    </div>
-                </div>
-
-                <div class="person" data-name="Esther Iversen">
-                    <div class="mini-circle"></div>
-                    <div class="person-text">
-                        <div class="p-name">Esther Iversen</div>
-                        <div class="p-desc">Description</div>
-                    </div>
-                </div>
-
-                <div class="person" data-name="Peter Sørensen">
-                    <div class="mini-circle"></div>
-                    <div class="person-text">
-                        <div class="p-name">Peter Sørensen</div>
-                        <div class="p-desc">Description</div>
-                    </div>
-                </div>
-
-                <div class="person" data-name="Sandra Nielsen">
-                    <div class="mini-circle"></div>
-                    <div class="person-text">
-                        <div class="p-name">Sandra Nielsen</div>
-                        <div class="p-desc">Description</div>
+                        <div class="p-name">{{ p.name }}</div>
+                        <div class="p-desc">{{ p.desc }}</div>
                     </div>
                 </div>
             </div>
 
         </main>
 
-             <nav class="bottom-nav">
+
+        <nav class="bottom-nav">
             <div class="nav-wrap">
                 <div class="nav-item active">
                     <i data-lucide="home" class="nav-icon"></i>
@@ -199,57 +185,121 @@
                 </div>
             </div>
         </nav>
-
     </div>
-
     <script>
-        lucide.createIcons();
+        const { createApp, nextTick } = Vue;
 
-        const btn = document.getElementById("participantFilterBtn");
-        const menu = document.getElementById("participantDropdown");
-        const label = document.getElementById("participantFilterLabel");
-        const people = document.querySelectorAll(".person");
+        createApp({
+            data() {
+                return {
+                    apiUrl: "mmp2-2026.json",
 
-        function groupOf(name) {
-            const first = name.trim().charAt(0).toUpperCase();
-            const am = "ABCDEFGHIJKLM";
-            const na = "NOPQRSTUVWXYZÆØÅ";
-            if (am.includes(first)) return "am";
-            if (na.includes(first)) return "na";
-            return "other";
-        }
+                    course: null,
+                    loading: true,
+                    error: "",
 
-        btn.addEventListener("click", function () {
-            menu.classList.toggle("open");
-        });
+                    openWeek: null,
+                    openItem: null,
 
-        menu.addEventListener("click", function (e) {
-            if (!e.target.classList.contains("dropdown-item")) return;
+                    searchQuery: "",
+                    typeFilter: "all",
+                    onlyCurrentWeeks: false,
 
-            const filter = e.target.dataset.filter;
+                    participantsMenuOpen: false,
+                    participantFilter: "all",
+                    participants: [
+                        { name: "Maja Jensen", desc: "Description" },
+                        { name: "Ali Hassan", desc: "Description" },
+                        { name: "Lene Larsen", desc: "Description" },
+                        { name: "Esther Iversen", desc: "Description" },
+                        { name: "Peter Sørensen", desc: "Description" },
+                        { name: "Sandra Nielsen", desc: "Description" },
+                    ],
+                };
+            },
 
-            people.forEach(function (person) {
-                const name = person.dataset.name || "";
-                const group = groupOf(name);
+            computed: {
+                filteredWeeks() {
+                    if (!this.course?.weeks) return [];
+                    let weeks = this.course.weeks;
+                    if (this.onlyCurrentWeeks) weeks = weeks.filter(w => w.is_current);
+                    return weeks;
+                },
 
-                if (filter === "all") person.style.display = "flex";
-                else if (filter === "am") person.style.display = (group === "am") ? "flex" : "none";
-                else if (filter === "na") person.style.display = (group === "na") ? "flex" : "none";
-            });
+                participantFilterLabel() {
+                    if (this.participantFilter === "am") return "Starter med A–M";
+                    if (this.participantFilter === "na") return "Starter med N–Å";
+                    return "Alle deltagere";
+                },
 
-            if (filter === "all") label.textContent = "Alle deltagere";
-            if (filter === "am") label.textContent = "Starter med A–M";
-            if (filter === "na") label.textContent = "Starter med N–Å";
+                filteredParticipants() {
+                    const groupOf = (name) => {
+                        const first = (name || "").trim().charAt(0).toUpperCase();
+                        const am = "ABCDEFGHIJKLM";
+                        const na = "NOPQRSTUVWXYZÆØÅ";
+                        if (am.includes(first)) return "am";
+                        if (na.includes(first)) return "na";
+                        return "other";
+                    };
 
-            menu.classList.remove("open");
-        });
+                    if (this.participantFilter === "all") return this.participants;
+                    return this.participants.filter(p => groupOf(p.name) === this.participantFilter);
+                },
+            },
 
-        document.addEventListener("click", function (e) {
-            if (!btn.contains(e.target) && !menu.contains(e.target)) {
-                menu.classList.remove("open");
-            }
-        });
+            methods: {
+                async fetchCourse() {
+                    this.loading = true;
+                    this.error = "";
+
+                    try {
+                        const res = await fetch(this.apiUrl);
+                        if (!res.ok) throw new Error("Kunne ikke hente data. Tjek apiUrl eller filnavn.");
+                        this.course = await res.json();
+                    } catch (err) {
+                        this.error = err?.message ?? "Ukendt fejl ved fetch.";
+                    } finally {
+                        this.loading = false;
+                        await nextTick();
+                        lucide.createIcons();
+                    }
+                },
+
+                toggleWeek(weekNumber) {
+                    this.openItem = null;
+                    this.openWeek = (this.openWeek === weekNumber) ? null : weekNumber;
+                    nextTick(() => lucide.createIcons());
+                },
+
+                toggleItem(itemId) {
+                    this.openItem = (this.openItem === itemId) ? null : itemId;
+                },
+
+                setParticipantFilter(filter) {
+                    this.participantFilter = filter;
+                    this.participantsMenuOpen = false;
+                    nextTick(() => lucide.createIcons());
+                },
+            },
+
+            mounted() {
+                lucide.createIcons();
+                this.fetchCourse();
+
+                document.addEventListener("click", (e) => {
+                    const dropdown = document.querySelector(".dropdown");
+                    const card = document.querySelector(".participants-card");
+
+                    if (!dropdown || !card) return;
+
+                    if (!dropdown.contains(e.target) && !card.contains(e.target)) {
+                        this.participantsMenuOpen = false;
+                    }
+                });
+            },
+        }).mount("#app");
     </script>
+
 </body>
 
 </html>
